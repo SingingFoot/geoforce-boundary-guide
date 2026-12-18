@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balance territories inside a custom boundary</title><meta name="description" content="GeoForce divides sales territories between medical representatives. Draw a boundary on the map, and it balances only the part you need, not the whole layer. You can reuse the boundary with other parameters."><link rel="canonical" href="https://learn.proximaresearch.com/hc/en-us/articles/31046567201436">
+<meta name="author" content="Oleh Shynkarenko"><meta property="og:title" content="Balance territories inside a custom boundary"><meta property="og:description" content="GeoForce divides sales territories between medical representatives. Draw a boundary on the map, and it balances only the part you need, not the whole layer. You can reuse the boundary with other parameters."><meta property="og:url" content="https://singingfoot.github.io/geoforce-boundary-guide/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%235b21b6'/%3E%3Cpath d='M4 5h8M4 8h8M4 11h5' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>:root{--a:#5b21b6;--a-wash:#f1ecfb}
+:root{--ink:#1c2530;--soft:#56616e;--line:#d9dfe5;--paper:#fff;--wash:var(--a-wash);font-size:17px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.62 "IBM Plex Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--a);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px;border-radius:2px}
+.top{background:var(--a-wash);border-bottom:1px solid var(--line)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.top .wrap{padding-top:56px;padding-bottom:48px;display:grid;gap:40px;align-items:center}
+.top.split .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:600;margin:0 0 18px;letter-spacing:-.01em}
+h2{font-size:1.75rem;font-weight:600;margin:64px 0 14px}
+h3{font-size:1.2rem;font-weight:600;margin:32px 0 8px}
+.lede{font-size:1.16rem;line-height:1.55;margin:0;max-width:62ch}
+.by{color:var(--soft);font-size:.9rem;margin:20px 0 0;max-width:62ch}
+.top img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line)}
+.page{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;padding-top:40px;padding-bottom:72px}
+nav{font-size:.9rem;line-height:1.35}
+nav ul{position:sticky;top:24px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:7px 0 7px 14px;color:var(--soft);text-decoration:none;border-left:3px solid var(--line)}
+nav a:hover{color:var(--ink)}nav a.on{color:var(--ink);border-color:var(--a);font-weight:600}
+main{min-width:0}main>:first-child{margin-top:0}
+main>p,main>ul,main>ol,main>.note,li>p{max-width:72ch}
+main ol,main ul{padding-left:1.4em}main li{margin:8px 0}main ol>li::marker{font-weight:600;color:var(--a)}
+figure{margin:16px 0 28px}figure a{display:inline-block;max-width:100%}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+figcaption{color:var(--soft);font-size:.88rem;margin-top:8px}
+.note{margin:20px 0;padding:14px 18px;border-radius:6px;background:#e8f1fd;border-left:4px solid #1f73b7}
+.note.important{background:#fff6e0;border-color:#d98a04}.note.tip{background:#e9f7ef;border-color:#2e9e5b}
+.note p{margin:0}
+.scroll{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:.94rem;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+code,pre{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.88em}
+:not(pre)>code{background:#eef1f4;padding:.12em .35em;border-radius:3px;overflow-wrap:anywhere}
+.code{position:relative;margin:16px 0}
+pre{margin:0;background:#f4f6f8;border:1px solid var(--line);border-radius:6px;padding:16px 18px;overflow-x:auto;line-height:1.55}
+.code button{position:absolute;top:8px;right:8px;font:500 .8rem "IBM Plex Sans",sans-serif;color:var(--ink);background:#fff;border:1px solid #b9c2cb;border-radius:4px;padding:5px 10px;cursor:pointer}
+.code pre:nth-child(2){padding-right:84px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.flow li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:4px 12px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+.flow b{font:500 .85rem/1.6 "IBM Plex Mono",monospace;color:var(--a)}.flow code{background:none;padding:0}
+.flow span{grid-column:2;color:var(--soft);font-size:.92rem;line-height:1.4}
+.player{position:relative;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.chapters{list-style:none!important;padding:0!important;max-width:72ch}
+.chapters li{margin:0!important;border-bottom:1px solid var(--line)}
+.chapters a{display:grid;grid-template-columns:3.4em 1fr;gap:4px 14px;padding:14px 0;text-decoration:none;color:var(--ink)}
+.chapters a:hover strong{text-decoration:underline}.chapters time,.said time{color:var(--a);font-weight:600;font-variant-numeric:tabular-nums}
+.chapters span{grid-column:2;color:var(--soft);font-size:.95rem}
+details{border:1px solid var(--line);border-radius:6px;padding:14px 18px;max-width:calc(72ch + 36px)}summary{cursor:pointer;font-weight:600}
+.said p{display:grid;grid-template-columns:3.4em 1fr;gap:14px;margin:14px 0}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:.92rem}footer .wrap{padding-top:28px;padding-bottom:40px}footer p{margin:0 0 6px;max-width:80ch}
+@media(max-width:900px){.top.split .wrap{grid-template-columns:minmax(0,1fr)}.page{grid-template-columns:minmax(0,1fr);gap:28px}nav ul{position:static;columns:2;column-gap:24px}nav li{break-inside:avoid}}
+@media(max-width:560px){:root{font-size:16px}.wrap{padding-left:18px;padding-right:18px}.top .wrap{padding-top:36px;padding-bottom:32px;gap:28px}h2{margin-top:48px}nav ul{columns:1}th,td{padding-right:12px;min-width:8.5em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,.code button,.player{display:none}.page{display:block}}
+</style></head><body>
+<header class="top split"><div class="wrap"><div><h1>Balance territories inside a custom boundary</h1><p class="lede">GeoForce divides sales territories between medical representatives. Draw a boundary on the map, and it balances only the part you need, not the whole layer. You can reuse the boundary with other parameters.</p><p class="by">Feature guide by Oleh Shynkarenko, technical writer</p></div><img src="img/result.webp" width="1600" height="816" alt="GeoForce map where the outlined part of São Paulo is split into three colored territories"></div></header>
+<div class="wrap page"><nav aria-label="On this page"><ul><li><a href="#when">When to use a boundary</a></li><li><a href="#before">Before you begin</a></li><li><a href="#draw">Draw a boundary</a></li><li><a href="#balance">Balance the area</a></li><li><a href="#group">Group the result by brick codes</a></li><li><a href="#manage">Reuse or delete a boundary</a></li><li><a href="#limits">Names and limitations</a></li><li><a href="#trouble">Troubleshooting</a></li></ul></nav><main>
+<h2 id="when">When to use a boundary</h2>
+<p>How you define the balancing area depends on the layer.</p>
+<table><thead><tr><th>Layer</th><th>How to define the area</th></tr></thead><tbody>
+<tr><td>Its polygons are linked to regions, as in a standard layer based on reference geography</td><td>Select the region and city in the lists on the <strong>Balancing</strong> tab. The area is outlined on the map automatically.</td></tr>
+<tr><td>Its polygons have no region, as in a custom layer uploaded from a GeoJSON file or Voronoi polygons built on it</td><td>Draw a boundary, as described on this page.</td></tr></tbody></table>
+<div class="note"><p><strong>Note:</strong> You can’t combine these two methods. A boundary works only on a layer whose polygons have no region, and on such a layer it is the only way to limit the balancing area.</p></div>
+<h2 id="before">Before you begin</h2>
+<ul>
+<li>Open a layer whose polygons have no region. The examples use <strong>sp_brick (13.10.2026)PV</strong>, a layer of Voronoi polygons built on a custom layer of São Paulo. To prepare such a layer, see <a href="https://learn.proximaresearch.com/hc/en-us/articles/30905529145884">Uploading a Custom Polygon Layer (GeoJSON)</a> and <a href="https://learn.proximaresearch.com/hc/en-us/articles/31004638232604">Generate Voronoi Polygons on Custom Layers</a>.</li>
+<li>Set starting points for the representatives whose territories you want to balance. See <a href="https://learn.proximaresearch.com/hc/en-us/articles/21308188489116">Set Starting Points</a>.</li>
+<li>Check that the polygons in the area form one continuous area. See <a href="https://learn.proximaresearch.com/hc/en-us/articles/29521617586972">Geographic Data Requirements for Balancing</a>.</li>
+</ul>
+<div class="note important"><p><strong>Important:</strong> Only representatives whose starting points are inside the boundary receive territories. The others are not included in this balancing.</p></div>
+<h2 id="draw">Draw a boundary</h2>
+<ol>
+<li><p>Open the <strong>Balancing</strong> tab (the scales icon). The <strong>Boundary</strong> field appears below the list of balancing results.</p><figure><a href="img/open-balancing.webp"><img src="img/open-balancing.webp" width="1600" height="802" style="width:min(100%,820px)" loading="lazy" alt="The Balancing tab with an empty Boundary field next to a map of São Paulo split into polygons"></a></figure></li>
+<li><p>Open the <strong>Boundary</strong> list and select <strong>Set boundary</strong>. If you haven’t created any boundaries yet, the list shows <strong>Not found</strong> under this option.</p><figure><a href="img/set-boundary.webp"><img src="img/set-boundary.webp" width="1250" height="798" style="width:min(100%,820px)" loading="lazy" alt="The open Boundary list with the Set boundary option highlighted"></a></figure></li>
+<li><p>Click the map to place the corners one by one. Double-click the last corner to finish. The area inside is shaded.</p><figure><a href="img/draw-corners.webp"><img src="img/draw-corners.webp" width="1134" height="722" style="width:min(100%,820px)" loading="lazy" alt="A shaded shape with white corner points drawn over the polygons"></a></figure></li>
+<li><p>Adjust the shape if needed:</p>
+<ul><li>Drag a corner (a white point) to move it.</li><li>Drag a small point in the middle of a side to add a new corner.</li><li>Click <strong>Undo last edit</strong> to cancel your last change.</li></ul>
+<p>The panel at the bottom of the map shows how many polygons are inside. Use this number to check that you’ve outlined the right area.</p><figure><a href="img/adjust-shape.webp"><img src="img/adjust-shape.webp" width="1324" height="904" style="width:min(100%,820px)" loading="lazy" alt="The adjusted shape, the Undo last edit button, and the panel that counts 248 polygons"></a><figcaption>Here the boundary contains 248 polygons.</figcaption></figure></li>
+<li><p>Click <strong>Save</strong>. The message <strong>Boundary created</strong> appears, and the boundary is shown as an outline. To stop drawing without saving, click <strong>Close</strong>.</p><figure><a href="img/boundary-saved.webp"><img src="img/boundary-saved.webp" width="1534" height="1018" style="width:min(100%,820px)" loading="lazy" alt="The saved boundary shown as a blue outline on the map"></a></figure></li>
+</ol>
+<div class="note tip"><p><strong>Tip:</strong> If the panel shows 0 polygons, the layer has nothing to balance in the outlined area. Move the boundary to an area that the layer covers.</p></div>
+<h2 id="balance">Balance the area</h2>
+<ol>
+<li><p>Make sure the new boundary is selected in the <strong>Boundary</strong> field. GeoForce names boundaries automatically, for example <strong>Boundary - 1 • 14/10/2026</strong>.</p></li>
+<li><p>Set the balancing parameters, for example <strong>Compactness</strong>, <strong>Market Potential</strong>, and <strong>HCO type</strong>. See <a href="https://learn.proximaresearch.com/hc/en-us/articles/21308715956636">Select balancing parameters</a>.</p><figure><a href="img/set-parameters.webp"><img src="img/set-parameters.webp" width="1600" height="706" style="width:min(100%,820px)" loading="lazy" alt="Sliders set to Compactness 20%, Market Potential 15%, and Farmacia 65%"></a><figcaption>The weights always add up to 100%.</figcaption></figure></li>
+<li><p>Click <strong>Start</strong>. While the calculation is running, the panel is locked and a progress message appears at the bottom of the screen.</p><figure><a href="img/calculation-running.webp"><img src="img/calculation-running.webp" width="1600" height="886" style="width:min(100%,820px)" loading="lazy" alt="The locked Balancing panel and a progress message over the map"></a></figure></li>
+<li><p>Review the result. The polygons inside the boundary take the colors of the representatives they were assigned to. Polygons outside it don’t change.</p><figure><a href="img/result.webp"><img src="img/result.webp" width="1600" height="816" style="width:min(100%,820px)" loading="lazy" alt="The area inside the boundary split into three colored territories"></a></figure></li>
+<li><p>To keep the result, click <strong>Save</strong> (the check mark icon). To discard it, click the cancel icon.</p></li>
+</ol>
+<div class="note"><p><strong>Note:</strong> Balancing assigns whole polygons and never changes their shape. A polygon that crosses the line is assigned as a whole, so colored areas may extend slightly beyond the outline.</p></div>
+<h2 id="group">Group the result by brick codes</h2>
+<p>After balancing, you can group the result by your own brick codes, for example IQVIA bricks. Polygons whose organizations belong to the same brick then go to the same representative. This helps when your sales data is reported by bricks.</p>
+<ol>
+<li><p>In the list of balancing results at the top of the panel, click <strong>Add grouping</strong>. A new line with the <strong>Group by</strong> list appears under the current result.</p></li>
+<li><p>In the <strong>Group by</strong> list, select a brick type, for example <strong>Bricks IQVIA</strong>. <strong>Not set</strong> means the result isn’t grouped.</p><figure><a href="img/group-by.webp"><img src="img/group-by.webp" width="762" height="616" style="width:min(100%,501px)" loading="lazy" alt="The open Group by list with the options Not set and Bricks IQVIA"></a></figure></li>
+<li><p>The map still shows the original result, and a hint appears under the list. Click the refresh icon (the circular arrows) to apply the grouping.</p><figure><a href="img/apply-grouping.webp"><img src="img/apply-grouping.webp" width="1236" height="602" style="width:min(100%,820px)" loading="lazy" alt="The hint: Showing balancing result #82. Press the refresh icon to update the view."></a></figure></li>
+<li><p>To switch between the original and the grouped result, select its line in the list. To remove the grouping, click the minus icon.</p></li>
+<li><p>To keep the result you see on the map, click <strong>Save</strong> (the check mark icon).</p></li>
+</ol>
+<div class="note important"><p><strong>Important:</strong> Grouping works only if organizations are linked to bricks of the selected type. See <a href="https://learn.proximaresearch.com/hc/en-us/articles/30753560882844">Brick Data in Datasets</a> and <a href="https://learn.proximaresearch.com/hc/en-us/articles/30758732889756">Balancing Territories with Brick Data</a>.</p></div>
+<h2 id="manage">Reuse or delete a boundary</h2>
+<p>A boundary stays selected when you change the parameters. To compare results, change them and click <strong>Start</strong> again: the same area is balanced with the new settings. To balance an area you outlined earlier, select its boundary from the list. The newest ones come first.</p>
+<p>To delete a boundary:</p>
+<ol>
+<li><p>Select it in the <strong>Boundary</strong> field.</p></li>
+<li><p>Click <strong>Delete boundary</strong> (the trash can icon next to the field).</p><figure><a href="img/delete-boundary.webp"><img src="img/delete-boundary.webp" width="920" height="626" style="width:min(100%,580px)" loading="lazy" alt="The Delete boundary icon next to the Boundary field"></a></figure></li>
+<li><p>In the <strong>Removing the boundary</strong> window, confirm the deletion.</p></li>
+</ol>
+<h2 id="limits">Names and limitations</h2>
+<ul>
+<li>Names are assigned automatically in the format <strong>Boundary - &lt;number&gt; • &lt;date&gt;</strong>. Numbering starts from 1 every day, and numbers of deleted boundaries are not reused.</li>
+<li>You can’t rename a boundary or change its shape after saving. To outline a different area, draw a new boundary.</li>
+<li>Each business unit has its own list of boundaries.</li>
+<li>A boundary only selects existing polygons. It doesn’t create new ones or split the area into Voronoi polygons. Split the layer first, then outline the area.</li>
+<li>You can’t delete a boundary while a balancing that uses it is running.</li>
+</ul>
+<h2 id="trouble">Troubleshooting</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Cause and solution</th></tr></thead><tbody>
+<tr><td>There is no <strong>Boundary</strong> field or <strong>Set boundary</strong> option</td><td>The layer’s polygons are linked to regions. Use the region and city lists, or switch to a layer without regions.</td></tr>
+<tr><td>“A boundary can only bound a layer whose polygons have no region”</td><td>You tried to apply a boundary to a layer with regions. Select the area in the region and city lists.</td></tr>
+<tr><td>“A layer whose polygons have no region can only be bounded by a boundary”</td><td>The current layer has no regions. Draw or select a boundary in the <strong>Boundary</strong> field.</td></tr>
+<tr><td>The panel shows 0 polygons</td><td>The layer has no polygons in the outlined area. Draw the boundary over an area that the layer covers.</td></tr>
+<tr><td>A representative didn’t get a territory</td><td>Their starting point is outside the boundary. Move it inside, or draw a larger boundary.</td></tr>
+<tr><td>The map doesn’t change after you select a brick type</td><td>The grouping isn’t applied yet. Click the refresh icon.</td></tr>
+<tr><td>The <strong>Group by</strong> list shows only <strong>Not set</strong></td><td>The project has no brick types. Add brick data first. See <a href="https://learn.proximaresearch.com/hc/en-us/articles/30753560882844">Brick Data in Datasets</a>.</td></tr>
+<tr><td>“The boundary cannot be deleted while a balancing that uses it is running”</td><td>Wait until the balancing finishes, then delete the boundary.</td></tr>
+<tr><td>The boundary disappeared from the list</td><td>Check the business unit at the top of the screen. Each one has its own boundaries.</td></tr>
+</tbody></table></div>
+</main></div>
+<footer><div class="wrap"><p>First published in the Proxima Research knowledge base on October 14, 2026: <a href="https://learn.proximaresearch.com/hc/en-us/articles/31046567201436">Drawing a Custom Boundary for Territory Balancing</a>.</p><p>More of my work: <a href="https://tw-portfolio-en.netlify.app/">portfolio</a> and <a href="https://github.com/SingingFoot">GitHub</a>.</p></div></footer>
+<script>document.querySelectorAll('.code button').forEach(b=>b.onclick=async()=>{const t=b.nextElementSibling.innerText;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){getSelection().selectAllChildren(b.nextElementSibling);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1600)});
+const L=[...document.querySelectorAll('nav a')],H=L.map(a=>document.querySelector(a.hash));
+const on=()=>{let k=0;H.forEach((h,i)=>{if(h.getBoundingClientRect().top<140)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=H.length-1;L.forEach((a,i)=>a.classList.toggle('on',i===k))};addEventListener('scroll',on,{passive:true});on();</script></body></html>
